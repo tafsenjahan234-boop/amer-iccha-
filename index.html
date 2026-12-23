@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="bn"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#6551dc"><title>Amer Iccha</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5ff;color:#202033;font-family:system-ui,"Noto Sans Bengali",sans-serif}
+header{background:linear-gradient(120deg,#5847d2,#8068ed);color:white;padding:28px 22px 34px;border-radius:0 0 34px 34px;display:flex;justify-content:space-between;align-items:center}
+.brand{font-size:27px;font-weight:800}.lang{border:0;border-radius:24px;padding:10px 16px;background:#ffffff30;color:white}
+main{max-width:760px;margin:auto;padding:22px 18px 90px}h1{font-size:30px;line-height:1.35;margin:0 0 14px}
+.intro,.note{color:#77778a;line-height:1.8}.intro{font-size:17px;margin-bottom:24px}
+.panel,.feature{background:white;border-radius:26px;padding:22px;margin:18px 0;box-shadow:0 8px 30px #28205b0b}
+label{display:block;font-size:20px;font-weight:750;margin-bottom:14px}
+textarea{width:100%;min-height:190px;border:1.5px solid #dedde8;border-radius:20px;padding:17px;font:inherit;font-size:17px}
+.actions{display:flex;gap:12px;margin-top:16px}button{font:inherit;cursor:pointer}.primary,.clear{border:0;border-radius:17px;padding:15px 20px;font-weight:750;font-size:17px}
+.primary{background:#5d4bd8;color:white;flex:1}.clear{background:#f0eff8;color:#514a70}
+.notice{display:none;background:#f3f0ff;border:1px solid #dcd5ff;border-radius:16px;padding:14px;margin-top:16px;line-height:1.7}
+.features{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.feature{margin:0;padding:17px}.feature b{display:block;font-size:17px;margin:6px 0}.feature span{font-size:14px;color:#77778a;line-height:1.6}
+.emoji{font-size:24px}.bottom{position:fixed;bottom:0;left:0;right:0;background:#ffffffed;border-top:1px solid #e8e6f2;display:flex;justify-content:space-around;padding:11px 4px calc(11px + env(safe-area-inset-bottom));color:#6d6880;font-size:12px}.bottom div{text-align:center}.bottom strong{display:block;font-size:20px;font-weight:500}
+@media(min-width:600px){main{padding-top:34px}.features{grid-template-columns:repeat(3,1fr)}}
+</style></head><body>
+<header><div class="brand">✦ Amer Iccha</div><button class="lang" id="lang">বাংলা</button></header>
+<main>
+<h1 id="heading">আপনার ইচ্ছা, আপনার সহায়ক</h1>
+<p class="intro" id="intro">যেকোনো বিষয় বা সমস্যার কথা লিখুন। Amer Iccha আপনাকে সাহায্য করার জন্য তৈরি হচ্ছে।</p>
+<section class="panel">
+<label id="questionLabel" for="question">আপনি কী জানতে বা করতে চান?</label>
+<textarea id="question" placeholder="আপনার বিষয়টি বিস্তারিত লিখুন..."></textarea>
+<div class="actions"><button class="primary" id="send">জমা দিন</button><button class="clear" id="clear">মুছুন</button></div>
+<p class="note" id="privacy">পরামর্শ: পাসওয়ার্ড, OTP, ব্যাংক তথ্য বা ব্যক্তিগত গোপন তথ্য লিখবেন না।</p>
+<div class="notice" id="notice"></div></section>
+<h2 id="featuresTitle">যা যা থাকবে</h2>
+<div class="features">
+<div class="feature"><div class="emoji">💬</div><b id="f1">প্রশ্ন ও উত্তর</b><span id="d1">বিভিন্ন বিষয়ে সাহায্য নেওয়ার সুবিধা।</span></div>
+<div class="feature"><div class="emoji">🌐</div><b id="f2">বহু ভাষা</b><span id="d2">ব্যবহারকারীর ভাষায় উত্তর দেওয়ার লক্ষ্য।</span></div>
+<div class="feature"><div class="emoji">🧭</div><b id="f3">ধাপে ধাপে নির্দেশনা</b><span id="d3">কাজের পরবর্তী ধাপ বুঝতে সাহায্য।</span></div>
+<div class="feature"><div class="emoji">🕘</div><b id="f4">ইতিহাস</b><span id="d4">পরবর্তী সংস্করণে আগের কথোপকথন।</span></div>
+<div class="feature"><div class="emoji">⭐</div><b id="f5">সংরক্ষিত</b><span id="d5">গুরুত্বপূর্ণ উত্তর সংরক্ষণের সুবিধা।</span></div>
+<div class="feature"><div class="emoji">📎</div><b id="f6">ফাইল ও ছবি</b><span id="d6">পরবর্তী সংস্করণে ফাইল যুক্ত করার সুবিধা।</span></div>
+</div></main>
+<nav class="bottom"><div><strong>⌂</strong><span id="n1">হোম</span></div><div><strong>▤</strong><span id="n2">চ্যাট</span></div><div><strong>◷</strong><span id="n3">ইতিহাস</span></div><div><strong>☆</strong><span id="n4">সংরক্ষিত</span></div><div><strong>☻</strong><span id="n5">প্রোফাইল</span></div></nav>
+<script>
+const $=id=>document.getElementById(id);let en=false;
+const bn={heading:"আপনার ইচ্ছা, আপনার সহায়ক",intro:"যেকোনো বিষয় বা সমস্যার কথা লিখুন। Amer Iccha আপনাকে সাহায্য করার জন্য তৈরি হচ্ছে।",questionLabel:"আপনি কী জানতে বা করতে চান?",placeholder:"আপনার বিষয়টি বিস্তারিত লিখুন...",send:"জমা দিন",clear:"মুছুন",privacy:"পরামর্শ: পাসওয়ার্ড, OTP, ব্যাংক তথ্য বা ব্যক্তিগত গোপন তথ্য লিখবেন না।",featuresTitle:"যা যা থাকবে",notice:"ধন্যবাদ! আপনার লেখা নেওয়া হয়েছে। এই সংস্করণে এখনো আসল AI সংযোগ করা হয়নি। AI চালু করতে নিরাপদ সার্ভার সংযোগ দরকার।",features:[["প্রশ্ন ও উত্তর","বিভিন্ন বিষয়ে সাহায্য নেওয়ার সুবিধা।"],["বহু ভাষা","ব্যবহারকারীর ভাষায় উত্তর দেওয়ার লক্ষ্য।"],["ধাপে ধাপে নির্দেশনা","কাজের পরবর্তী ধাপ বুঝতে সাহায্য।"],["ইতিহাস","পরবর্তী সংস্করণে আগের কথোপকথন।"],["সংরক্ষিত","গুরুত্বপূর্ণ উত্তর সংরক্ষণের সুবিধা।"],["ফাইল ও ছবি","পরবর্তী সংস্করণে ফাইল যুক্ত করার সুবিধা।"]],nav:["হোম","চ্যাট","ইতিহাস","সংরক্ষিত","প্রোফাইল"]};
+const us={heading:"Your wish, your assistant",intro:"Write about any topic or problem. Amer Iccha is being built to help you.",questionLabel:"What would you like to know or do?",placeholder:"Describe your topic in detail...",send:"Submit",clear:"Clear",privacy:"Tip: Never enter passwords, OTPs, bank details, or private information.",featuresTitle:"Features",notice:"Thank you! Your message was received. Real AI is not connected in this version yet. A secure server connection is required.",features:[["Questions & answers","Get help with different topics."],["Multiple languages","Designed to respond in the user's language."],["Step-by-step guidance","Understand what to do next."],["History","Conversation history in a future version."],["Saved","Save important answers in a future version."],["Files & photos","File attachments in a future version."]],nav:["Home","Chat","History","Saved","Profile"]};
+function draw(){let t=en?us:bn;["heading","intro","questionLabel","featuresTitle","privacy"].forEach(k=>$(k).textContent=t[k]);$("question").placeholder=t.placeholder;$("send").textContent=t.send;$("clear").textContent=t.clear;$("lang").textContent=en?"English":"বাংলা";t.features.forEach((v,i)=>{$("f"+(i+1)).textContent=v[0];$("d"+(i+1)).textContent=v[1]});t.nav.forEach((v,i)=>$("n"+(i+1)).textContent=v)}
+$("lang").onclick=()=>{en=!en;document.documentElement.lang=en?"en":"bn";draw()};
+$("clear").onclick=()=>{$("question").value="";$("notice").style.display="none"};
+$("send").onclick=()=>{if(!$("question").value.trim()){$("question").focus();return}$("notice").textContent=(en?us:bn).notice;$("notice").style.display="block"};
+draw();
+</script></body></html>

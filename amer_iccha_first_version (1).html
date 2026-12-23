@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#5b4bdb">
+<title>Amer iccha</title>
+<style>
+:root{--purple:#5b4bdb;--ink:#202033;--muted:#6d6b7b;--bg:#f5f5fb;--card:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif}
+header{background:linear-gradient(135deg,#5144ce,#8173f0);color:white;padding:26px 20px 32px;border-radius:0 0 28px 28px}
+.top{display:flex;align-items:center;justify-content:space-between;max-width:760px;margin:auto}.brand{font-size:23px;font-weight:750;letter-spacing:.2px}.tag{font-size:12px;background:#ffffff26;padding:7px 10px;border-radius:20px}
+main{max-width:760px;margin:-12px auto 40px;padding:0 16px}.intro{padding:20px 4px 12px}.intro h1{font-size:25px;margin:0 0 7px}.intro p{margin:0;color:var(--muted);line-height:1.55}
+.card{background:var(--card);border-radius:20px;padding:18px;margin:14px 0;box-shadow:0 5px 22px #25205a0c}
+label{font-weight:650;display:block;margin-bottom:9px}textarea{width:100%;min-height:150px;border:1px solid #deddea;border-radius:14px;padding:14px;font:inherit;font-size:16px;resize:vertical;outline:none}textarea:focus{border-color:var(--purple);box-shadow:0 0 0 3px #5b4bdb18}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}button{border:0;border-radius:13px;padding:12px 17px;font:inherit;font-weight:650;cursor:pointer}.primary{background:var(--purple);color:white;flex:1}.secondary{background:#efeff8;color:#4a4770}
+.note{font-size:13px;color:var(--muted);line-height:1.55;margin:12px 2px 0}.result{display:none;line-height:1.6}.result h2{font-size:18px;margin:0 0 8px}.pill{display:inline-block;background:#eeedff;color:#5144ce;border-radius:20px;padding:5px 10px;font-size:12px;margin-bottom:10px}
+.features{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.feature{background:#f8f7ff;border-radius:14px;padding:13px;font-size:14px}.feature b{display:block;margin-bottom:4px}.foot{text-align:center;color:var(--muted);font-size:12px;padding:18px}
+@media(min-width:600px){header{padding:32px}.intro h1{font-size:30px}}
+</style>
+</head>
+<body>
+<header><div class="top"><div class="brand">✦ Amer iccha</div><div class="tag" id="langTag">বাংলা</div></div></header>
+<main>
+<section class="intro"><h1 id="welcome">আপনার ইচ্ছা, আপনার সহায়ক</h1><p id="subtitle">যেকোনো বিষয় বা সমস্যার কথা লিখুন। এই প্রথম সংস্করণে আমরা অ্যাপের মূল ইন্টারফেস তৈরি করেছি।</p></section>
+<section class="card">
+<label id="promptLabel" for="question">আপনি কী জানতে বা করতে চান?</label>
+<textarea id="question" placeholder="আপনার বিষয়টি বিস্তারিত লিখুন..."></textarea>
+<div class="actions"><button class="primary" id="send">জমা দিন</button><button class="secondary" id="clear">মুছুন</button></div>
+<p class="note" id="privacy">পরামর্শ: পাসওয়ার্ড, OTP, ব্যাংক তথ্য বা ব্যক্তিগত গোপন তথ্য লিখবেন না।</p>
+</section>
+<section class="card result" id="result" aria-live="polite"></section>
+<section class="card">
+<label id="featuresLabel">যা যা থাকবে</label>
+<div class="features">
+<div class="feature"><b>🧠 বিশ্লেষণ</b><span id="f1">আপনার বিষয় বুঝে নেওয়া</span></div>
+<div class="feature"><b>🪜 ধাপে ধাপে</b><span id="f2">পরবর্তী করণীয় সাজানো</span></div>
+<div class="feature"><b>🌐 বহু ভাষা</b><span id="f3">ব্যবহারকারীর ভাষায় উত্তর</span></div>
+<div class="feature"><b>📚 নানা বিষয়</b><span id="f4">পড়াশোনা, প্রযুক্তি ও দৈনন্দিন কাজ</span></div>
+</div>
+<p class="note" id="status">বর্তমান অবস্থা: এটি একটি প্রাথমিক ডেমো। প্রকৃত AI উত্তর পেতে নিরাপদ AI সার্ভার সংযোগ এখনো যোগ করতে হবে।</p>
+</section>
+<div class="foot">Amer iccha · প্রাথমিক সংস্করণ</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const copy={
+bn:{tag:"বাংলা",welcome:"আপনার ইচ্ছা, আপনার সহায়ক",subtitle:"যেকোনো বিষয় বা সমস্যার কথা লিখুন। এই প্রথম সংস্করণে আমরা অ্যাপের মূল ইন্টারফেস তৈরি করেছি।",label:"আপনি কী জানতে বা করতে চান?",placeholder:"আপনার বিষয়টি বিস্তারিত লিখুন...",send:"জমা দিন",clear:"মুছুন",privacy:"পরামর্শ: পাসওয়ার্ড, OTP, ব্যাংক তথ্য বা ব্যক্তিগত গোপন তথ্য লিখবেন না।",features:"যা যা থাকবে",f1:"আপনার বিষয় বুঝে নেওয়া",f2:"পরবর্তী করণীয় সাজানো",f3:"ব্যবহারকারীর ভাষায় উত্তর",f4:"পড়াশোনা, প্রযুক্তি ও দৈনন্দিন কাজ",status:"বর্তমান অবস্থা: এটি একটি প্রাথমিক ডেমো। প্রকৃত AI উত্তর পেতে নিরাপদ AI সার্ভার সংযোগ এখনো যোগ করতে হবে।",empty:"আগে আপনার প্রশ্ন বা বিষয়টি লিখুন।",received:"আপনার লেখা এই ডেমোতে গ্রহণ করা হয়েছে। প্রকৃত বিশ্লেষণ ও ধাপে ধাপে উত্তর চালু করতে AI সংযোগ যোগ করা বাকি।"},
+en:{tag:"English",welcome:"Your idea, your helper",subtitle:"Describe any topic or problem. This first version provides the app's basic interface.",label:"What would you like help with?",placeholder:"Describe your topic in detail...",send:"Submit",clear:"Clear",privacy:"Tip: Do not enter passwords, OTPs, banking details, or private information.",features:"What’s planned",f1:"Understand your topic",f2:"Organize next steps",f3:"Reply in the user's language",f4:"Study, technology, and everyday tasks",status:"Current status: This is an early demo. A secure AI server connection is still needed for real AI answers.",empty:"Please write your question or topic first.",received:"Your text has been received in this demo. AI integration is still needed to provide real analysis and step-by-step answers."}
+};
+function isBangla(s){return /[\u0980-\u09FF]/.test(s)}
+function setLang(lang){const t=copy[lang];$('langTag').textContent=t.tag;$('welcome').textContent=t.welcome;$('subtitle').textContent=t.subtitle;$('promptLabel').textContent=t.label;$('question').placeholder=t.placeholder;$('send').textContent=t.send;$('clear').textContent=t.clear;$('privacy').textContent=t.privacy;$('featuresLabel').textContent=t.features;$('f1').textContent=t.f1;$('f2').textContent=t.f2;$('f3').textContent=t.f3;$('f4').textContent=t.f4;$('status').textContent=t.status;}
+setLang('bn');
+$('question').addEventListener('input',e=>{if(e.target.value.trim())setLang(isBangla(e.target.value)?'bn':'en');});
+$('send').addEventListener('click',()=>{const q=$('question').value.trim();const lang=isBangla(q)?'bn':'en';setLang(lang);if(!q){$('result').style.display='block';$('result').innerHTML='<h2>'+copy[lang].empty+'</h2>';return;}$('result').style.display='block';$('result').innerHTML='<span class="pill">'+(lang==='bn'?'ডেমো প্রতিক্রিয়া':'Demo response')+'</span><h2>'+(lang==='bn'?'আপনার বিষয়':'Your topic')+'</h2><p></p><p></p>';$('result').querySelectorAll('p')[0].textContent=q;$('result').querySelectorAll('p')[1].textContent=copy[lang].received;});
+$('clear').addEventListener('click',()=>{$('question').value='';$('result').style.display='none';setLang('bn');});
+</script>
+</body></html>
